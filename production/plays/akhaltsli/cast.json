@@ -1,0 +1,65 @@
+{
+ "about": "„ახალწლის ღამეს“. ხმები Google-ის მზა ხმებია, არავის ასლი არ არის.",
+ "characters": {
+  "narrator": {
+   "name": "მთხრობელი",
+   "main": true,
+   "description": "ხმადაბალი, თბილი მოამბე ქალი. ამბავს ბუხართან ყვება, სიკვდილს არ ამძიმებს.",
+   "casting": "ai",
+   "provider": "gemini",
+   "voices": {
+    "gemini": {
+     "voice": "Gacrux"
+    }
+   }
+  },
+  "magdana": {
+   "name": "მაგდანა",
+   "main": true,
+   "description": "30-მდე. სავსე, თბილი ხმა. ხალხში მხნეა, მარტო შეშინებული.",
+   "casting": "ai",
+   "provider": "gemini",
+   "voices": {
+    "gemini": {
+     "voice": "Sulafat"
+    }
+   }
+  },
+  "gigola": {
+   "name": "გიგოლა",
+   "main": true,
+   "description": "35-მდე. ავადმყოფი: ჰაერი არ ჰყოფნის, მაგრამ ხუმრობას ცდილობს.",
+   "casting": "ai",
+   "provider": "gemini",
+   "voices": {
+    "gemini": {
+     "voice": "Enceladus"
+    }
+   }
+  },
+  "shakro": {
+   "name": "შაქრო",
+   "main": false,
+   "description": "9 წლის. ხმამაღალი, მოუსვენარი, ტკბილეულზე ფიქრობს.",
+   "casting": "ai",
+   "provider": "gemini",
+   "voices": {
+    "gemini": {
+     "voice": "Leda"
+    }
+   }
+  },
+  "data": {
+   "name": "დათა",
+   "main": false,
+   "description": "25. კეთილი, ღონიერი მეზობელი.",
+   "casting": "ai",
+   "provider": "gemini",
+   "voices": {
+    "gemini": {
+     "voice": "Achird"
+    }
+   }
+  }
+ }
+}

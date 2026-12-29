@@ -4,32 +4,33 @@ import { useEffect, useRef, useState } from "react";
 import { useHall, type Initial } from "@/lib/clock";
 import { bellsRung } from "@/lib/phase";
 import { fill, m } from "@/lib/text";
+import { usePlay } from "@/lib/play";
 import { track } from "@/lib/track";
 import { CastList } from "./Afisha";
 import { Border, MotifMark } from "./Cloth";
 import { Countdown } from "./Countdown";
 
 export function Foyer({ initial }: { initial: Initial }) {
-  const { now, phase, hall } = useHall(initial), f = m.foyer, [people, setPeople] = useState<number | null>(null);
-  useEffect(() => { const beat = () => void track({ type: "here", place: "foyer" }).then(setPeople); beat(); const t = setInterval(beat, 20_000); return () => clearInterval(t); }, []);
+  const play = usePlay(), { slug } = play, { now, phase, hall } = useHall(initial), f = m.foyer, [people, setPeople] = useState<number | null>(null);
+  useEffect(() => { const beat = () => void track({ play: slug, type: "here", place: "foyer" }).then(setPeople); beat(); const t = setInterval(beat, 20_000); return () => clearInterval(t); }, [slug]);
   const at = hall.premiereAt, rung = at ? bellsRung(now, at) : 0;
   return (
     <main className="cloth foyer">
       <Border />
       <header className="foyer-head">
         <h1>{f.title}</h1>
-        {phase === "announced" ? <><p>{f.tooEarly}</p>{at && <Countdown ms={at - now} label={f.until} />}<Link className="btn" href="/">{m.ticket.home}</Link></> : (
+        {phase === "announced" ? <><p>{f.tooEarly}</p>{at && <Countdown ms={at - now} label={f.until} />}<Link className="btn" href={`/${slug}`}>{m.ticket.toPlay}</Link></> : (
           <>
             {at && now < at && <Countdown ms={at - now} label={f.until} />}
             {phase === "foyer" && <Bells rung={rung} />}
-            <Link className="btn" href="/darbazi">{phase === "foyer" ? f.enter : m.afisha.openHall}</Link>
+            <Link className="btn" href={`/${slug}/darbazi`}>{phase === "foyer" ? f.enter : m.afisha.openHall}</Link>
             {phase === "foyer" && <p className="hint">{f.enterHint}</p>}
             {people !== null && people > 1 && <p className="people">{fill(f.people, { n: people })}</p>}
           </>
         )}
       </header>
       <HeadphoneCheck />
-      <section className="programme"><h2>{f.programme}</h2><p className="programme-title">{m.play.author}. {m.play.title}. {m.play.subtitle}.</p>{m.afisha.story.map((t) => <p key={t}>{t}</p>)}<h3>{f.castTitle}</h3><CastList /><h3>{f.glossaryTitle}</h3><dl className="glossary">{m.glossary.map(([w, d]) => <div key={w}><dt>{w}</dt><dd>{d}</dd></div>)}</dl></section>
+      <section className="programme"><h2>{f.programme}</h2><p className="programme-title">{play.author}. {play.title}. {play.subtitle}.</p>{play.story.map((t) => <p key={t}>{t}</p>)}<h3>{f.castTitle}</h3><CastList /><h3>{f.glossaryTitle}</h3><dl className="glossary">{play.glossary.map(([w, d]) => <div key={w}><dt>{w}</dt><dd>{d}</dd></div>)}</dl></section>
       <Border flip />
     </main>
   );

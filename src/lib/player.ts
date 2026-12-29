@@ -13,7 +13,7 @@ export interface PlayerState {
   mode: "live" | "own" | "open";
   mix: Mix; time: number; behind: number; ask: boolean; offline: boolean;
 }
-const POS = "pos-v1", MIX = "mix-v1";
+const POS = (play: string) => `pos-v2-${play}`, MIX = "mix-v1";
 const read = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
 const write = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch {} };
 
@@ -31,9 +31,9 @@ export class HallPlayer {
   private stallTimer?: ReturnType<typeof setTimeout>;
   private retryAt = 0;
   private wake = () => this.tick();
-  private bye = () => { if (this.started && this.state.status !== "ended") trackLeave({ type: "leave", place: "hall", pos: this.audio.currentTime, stalls: this.stalls }); };
+  private bye = () => { if (this.started && this.state.status !== "ended") trackLeave({ play: this.play_.slug, type: "leave", place: "hall", pos: this.audio.currentTime, stalls: this.stalls }); };
 
-  constructor(private buildId: string, private onEnd: () => void) {
+  constructor(private play_: { slug: string; title: string; author: string }, private buildId: string, private onEnd: () => void) {
     const a = this.audio; a.preload = "auto"; (a as HTMLAudioElement & { playsInline?: boolean }).playsInline = true;
     const mix = read(MIX); if (mix === "stereo" || mix === "binaural") this.state.mix = mix;
     a.addEventListener("loadedmetadata", () => this.settle());
@@ -51,14 +51,14 @@ export class HallPlayer {
   snapshot = () => this.state;
   private set(p: Partial<PlayerState>) { this.state = { ...this.state, ...p }; this.subs.forEach((f) => f()); }
   private target() { return hallPosition(serverNow(), getHall()); }
-  static saved() { const v = Number(read(POS)); return Number.isFinite(v) && v > 20 ? v : 0; }
+  static saved(play: string) { const v = Number(read(POS(play))); return Number.isFinite(v) && v > 20 ? v : 0; }
 
   /** იძახება მხოლოდ მომხმარებლის შეხებიდან: ბრაუზერი ხმას სხვანაირად არ ჩართავს */
   async enter(opts: { from?: number; offline?: boolean } = {}) {
     void import("hls.js");
     this.timer ??= setInterval(() => this.tick(), 500);
     const phase = opts.offline ? "open" : phaseAt(serverNow(), getHall());
-    void track({ type: "enter", place: "hall", mix: this.state.mix });
+    void track({ play: this.play_.slug, type: "enter", place: "hall", mix: this.state.mix });
     if (phase === "announced" || phase === "foyer") {
       // ფარდამდე მშვიდი ატმოსფერო უკრავს: ხმის ელემენტი „გახსნილი“ რჩება და ჩაკეტილ ეკრანზეც დროულად დაიწყება
       this.audio.src = "/sound/hush.m4a"; this.audio.loop = true; this.set({ status: "waiting", mode: "live" }); this.session();
@@ -72,9 +72,9 @@ export class HallPlayer {
   private async load(at: number) {
     const id = ++this.loadId; this.pendingReload = true;
     this.hls?.destroy(); this.hls = null; this.pendingSeek = at; this.audio.playbackRate = 1;
-    const blob = await offlineUrl(this.buildId, this.state.mix); if (id !== this.loadId) return;
+    const blob = await offlineUrl(this.play_.slug, this.buildId, this.state.mix); if (id !== this.loadId) return;
     this.set({ offline: !!blob });
-    const url = blob ?? `/api/audio/${this.buildId}/${this.state.mix}/master.m3u8`;
+    const url = blob ?? `/api/plays/${this.play_.slug}/audio/${this.buildId}/${this.state.mix}/master.m3u8`;
     const ua = navigator.userAgent, safari = /^((?!chrome|android|crios|fxios|edg).)*safari/i.test(ua) || /iPhone|iPad|iPod/.test(ua);
     if (!blob && !safari) {
       const Hls = (await import("hls.js")).default; if (id !== this.loadId) return;
@@ -82,7 +82,7 @@ export class HallPlayer {
         const retry = { maxNumRetry: 40, retryDelayMs: 600, maxRetryDelayMs: 6000, backoff: "exponential" as const };
         const policy = { default: { maxTimeToFirstByteMs: 12_000, maxLoadTimeMs: 40_000, timeoutRetry: retry, errorRetry: retry } };
         const h = (this.hls = new Hls({ startPosition: at, maxBufferLength: 180, maxMaxBufferLength: 600, backBufferLength: 60, abrEwmaDefaultEstimate: 160_000, abrBandWidthUpFactor: 0.6, manifestLoadPolicy: policy, playlistLoadPolicy: policy, fragLoadPolicy: policy }));
-        h.on(Hls.Events.ERROR, (_, d) => { if (d.fatal) { if (d.type === Hls.ErrorTypes.MEDIA_ERROR) h.recoverMediaError(); else this.recover(); } });
+        h.on(Hls.Events.ERROR, (_, d) => { if (d.fatal) { if (d.response?.code === 402) return location.reload(); /* ბილეთი აღარ არის: გვერდი თვითონ ახსნის */ if (d.type === Hls.ErrorTypes.MEDIA_ERROR) h.recoverMediaError(); else this.recover(); } });
         h.loadSource(url); h.attachMedia(this.audio); this.pendingReload = false; this.play(); return;
       }
     }
@@ -115,9 +115,9 @@ export class HallPlayer {
       if (c.do === "rate") this.audio.playbackRate = c.rate; else if (c.do === "seek") this.audio.currentTime = this.target(); else if (c.do === "ask") { ask = true; this.audio.playbackRate = 1; }
     }
     if (time !== s.time || mode !== s.mode || ask !== s.ask || Math.abs(behind - s.behind) > 0.4) this.set({ time, mode, ask, behind });
-    if (Date.now() - this.lastBeat > 20_000) { this.lastBeat = Date.now(); void track({ type: "progress", place: "hall", pos: time, stalls: this.stalls, mix: s.mix }); if (mode !== "live" && time > 20) write(POS, String(Math.floor(time))); this.session(); }
+    if (Date.now() - this.lastBeat > 20_000) { this.lastBeat = Date.now(); void track({ play: this.play_.slug, type: "progress", place: "hall", pos: time, stalls: this.stalls, mix: s.mix }); if (mode !== "live" && time > 20) write(POS(this.play_.slug), String(Math.floor(time))); this.session(); }
   }
-  pause = () => { this.wantPlay = false; this.audio.pause(); this.set({ status: "paused" }); if (this.state.mode !== "live") write(POS, String(Math.floor(this.audio.currentTime))); this.session(); };
+  pause = () => { this.wantPlay = false; this.audio.pause(); this.set({ status: "paused" }); if (this.state.mode !== "live") write(POS(this.play_.slug), String(Math.floor(this.audio.currentTime))); this.session(); };
   /** პაუზის შემდეგ ცოცხალ დარბაზში მსმენელი თავად ირჩევს; ჩაკეტილ ეკრანზე კითხვას ვერ დავსვამთ, ამიტომ თავისი ადგილიდან გრძელდება */
   resume = (fromLockScreen = false) => {
     if (this.state.mode === "live") { const behind = this.target() - this.audio.currentTime; if (behind > 1.5 && !fromLockScreen) { this.set({ ask: true, behind }); return; } if (behind > 1.5) this.set({ mode: "own" }); }
@@ -125,12 +125,12 @@ export class HallPlayer {
   };
   catchUp = () => { this.set({ mode: "live", ask: false }); this.audio.playbackRate = 1; this.wantPlay = true; if (this.target() >= getHall().durationMs / 1000 - 0.5) return this.finish(); this.audio.currentTime = this.target(); this.play(); this.session(); };
   ownPace = () => { this.set({ mode: phaseAt(serverNow(), getHall()) === "open" ? "open" : "own", ask: false }); this.audio.playbackRate = 1; this.wantPlay = true; this.play(); this.session(); };
-  seek = (t: number) => { if (this.state.mode !== "open") return; const v = Math.min(Math.max(0, t), getHall().durationMs / 1000 - 1); if (this.audio.readyState < 1) this.pendingSeek = v; else this.audio.currentTime = v; this.set({ time: v }); write(POS, String(Math.floor(v))); this.session(); };
+  seek = (t: number) => { if (this.state.mode !== "open") return; const v = Math.min(Math.max(0, t), getHall().durationMs / 1000 - 1); if (this.audio.readyState < 1) this.pendingSeek = v; else this.audio.currentTime = v; this.set({ time: v }); write(POS(this.play_.slug), String(Math.floor(v))); this.session(); };
   setMix = (mix: Mix) => { if (mix === this.state.mix) return; const at = this.pendingSeek ?? this.audio.currentTime; write(MIX, mix); this.set({ mix }); if (this.started) void this.load(this.state.mode === "live" && !this.state.ask ? this.target() : at); };
 
   private session() {
     if (!("mediaSession" in navigator)) return; const ms = navigator.mediaSession, open = this.state.mode === "open" && this.started;
-    ms.metadata = new MediaMetadata({ title: m.play.title, artist: m.play.author, album: m.meta.site, artwork: [{ src: "/icons/icon-512.png", sizes: "512x512", type: "image/png" }, { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }] });
+    ms.metadata = new MediaMetadata({ title: this.play_.title, artist: this.play_.author, album: m.meta.site, artwork: [{ src: "/icons/icon-512.png", sizes: "512x512", type: "image/png" }, { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }] });
     ms.playbackState = this.wantPlay || this.state.status === "waiting" ? "playing" : "paused";
     const on = (a: MediaSessionAction, f: MediaSessionActionHandler | null) => { try { ms.setActionHandler(a, f); } catch {} };
     on("play", () => (this.state.status === "waiting" ? void this.audio.play() : this.resume(true))); on("pause", () => (this.state.status === "waiting" ? this.audio.pause() : this.pause()));
@@ -138,6 +138,6 @@ export class HallPlayer {
     on("previoustrack", null); on("nexttrack", null);
     try { if (open && this.audio.duration > 0 && Number.isFinite(this.audio.duration)) ms.setPositionState({ duration: this.audio.duration, position: Math.min(this.audio.currentTime, this.audio.duration), playbackRate: 1 }); else ms.setPositionState(); } catch {}
   }
-  private finish() { this.wantPlay = false; this.audio.pause(); this.set({ status: "ended" }); write(POS, "0"); void track({ type: "complete", place: "hall", pos: Math.max(this.audio.currentTime, this.state.time), stalls: this.stalls }); this.onEnd(); }
+  private finish() { this.wantPlay = false; this.audio.pause(); this.set({ status: "ended" }); write(POS(this.play_.slug), "0"); void track({ play: this.play_.slug, type: "complete", place: "hall", pos: Math.max(this.audio.currentTime, this.state.time), stalls: this.stalls }); this.onEnd(); }
   destroy() { this.bye(); clearInterval(this.timer); clearTimeout(this.stallTimer); this.loadId++; this.started = false; this.hls?.destroy(); this.audio.pause(); this.audio.removeAttribute("src"); removeEventListener("pagehide", this.bye); document.removeEventListener("visibilitychange", this.wake); if ("mediaSession" in navigator) { navigator.mediaSession.metadata = null; navigator.mediaSession.playbackState = "none"; } }
 }

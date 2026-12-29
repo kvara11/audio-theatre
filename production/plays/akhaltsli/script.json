@@ -1,0 +1,1539 @@
+{
+ "version": 1,
+ "title": "ახალწლის ღამეს",
+ "subtitle": "ერთი ღამის ამბავი",
+ "author": "შიო არაგვისპირელი",
+ "source": {
+  "url": "https://ka.wikisource.org/w/index.php?title=ახალწლის_ღამეს&oldid=72661",
+  "revision": 72661,
+  "file": "source/wikisource.txt"
+ },
+ "scenes": [
+  {
+   "id": "n1",
+   "title": "კარი",
+   "present": "გიგოლა და შაქრო",
+   "ambience": "winter",
+   "items": [
+    {
+     "type": "line",
+     "id": "L001",
+     "who": "narrator",
+     "pos": {
+      "az": 0,
+      "dist": 0.8
+     },
+     "parts": [
+      {
+       "id": "L001.1",
+       "say": "სანთლების ანთების დროს გიგოლას სახლის ტლანქმა ფიცრის კარებმა გულის გასაგმირავი ჭრიალი მოიღო და უეცრად ერთის ვაი-ვაგლახით კედელს დაეძგერა.",
+       "emotion": "warm, quiet storytelling"
+      }
+     ]
+    },
+    {
+     "type": "direction",
+     "id": "D001",
+     "dir": "კარი კედელს ეხეთქება",
+     "sfx": [
+      {
+       "sound": "door_creak",
+       "pos": {
+        "az": -85,
+        "dist": 2.4
+       }
+      },
+      {
+       "sound": "door_slam",
+       "pos": {
+        "az": -85,
+        "dist": 2.4
+       }
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L002",
+     "who": "shakro",
+     "pos": {
+      "az": -60,
+      "dist": 1.9
+     },
+     "parts": [
+      {
+       "id": "L002.1",
+       "say": "დედი, დედი!..",
+       "emotion": "shouting happily",
+       "pauseBeforeMs": 150
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L003",
+     "who": "narrator",
+     "pos": {
+      "az": 0,
+      "dist": 0.8
+     },
+     "parts": [
+      {
+       "id": "L003.1",
+       "say": "სახლში ავადმყოფმა გიგოლამ ამ ბრახუნზედ წამოიწია, უნდოდა წამომჯდარიყო, მაგრამ წელი ვეღარ აიტანა და ისევ ისე ბალიშზედ მიესვენა.",
+       "emotion": "warm, quiet storytelling"
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L004",
+     "who": "shakro",
+     "pos": {
+      "az": 8,
+      "dist": 1.1
+     },
+     "parts": [
+      {
+       "id": "L004.1",
+       "say": "დამაცალოს იმ შავ-ქალამა!..",
+       "emotion": "grumbling, sulky",
+       "pauseBeforeMs": 700
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L005",
+     "who": "gigola",
+     "pos": {
+      "az": 55,
+      "dist": 1.4
+     },
+     "parts": [
+      {
+       "id": "L005.1",
+       "say": "რა იყო, ნელა ვერ გააღებ, შვილო, კარებს, რომ ეგრე არ დაარახუნო?",
+       "emotion": "weak, tired, gentle"
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L006",
+     "who": "shakro",
+     "pos": {
+      "az": 8,
+      "dist": 1.1
+     },
+     "parts": [
+      {
+       "id": "L006.1",
+       "say": "მე ვაყურებინებ იმას!..",
+       "emotion": "grumbling, sulky"
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L007",
+     "who": "gigola",
+     "pos": {
+      "az": 55,
+      "dist": 1.4
+     },
+     "parts": [
+      {
+       "id": "L007.1",
+       "say": "შავ-ქალამ რაღა დაგიშავა, რო ემუქრები?",
+       "emotion": "weak, slightly amused"
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L008",
+     "who": "shakro",
+     "pos": {
+      "az": 8,
+      "dist": 1.1
+     },
+     "parts": [
+      {
+       "id": "L008.1",
+       "say": "ისა, რომ მომატყუილა!",
+       "emotion": "indignant",
+       "pauseBeforeMs": 150
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L009",
+     "who": "gigola",
+     "pos": {
+      "az": 55,
+      "dist": 1.4
+     },
+     "parts": [
+      {
+       "id": "L009.1",
+       "say": "ეჰ!.. რა მოგატყუილა, რატომ... სწორედ... არ მეტყვი?!",
+       "emotion": "out of breath, patient",
+       "vocal": "<sigh>"
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L010",
+     "who": "shakro",
+     "pos": {
+      "az": 8,
+      "dist": 1.1
+     },
+     "parts": [
+      {
+       "id": "L010.1",
+       "say": "იმათ ბოსელში ბიჭები ვიყავით და ვთამაშობდით, ის ჩამოვიდა და მითხრა: “აქ რას აკეთებ, დედა-შენმა თაფლი იყიდაო!..",
+       "emotion": "indignant, speaking rapidly"
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L011",
+     "who": "gigola",
+     "pos": {
+      "az": 55,
+      "dist": 1.4
+     },
+     "parts": [
+      {
+       "id": "L011.1",
+       "say": "მერე ე მაგაზე ემუქრები?! ეჰ!..",
+       "emotion": "weak, amused, then sighing"
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L012",
+     "who": "gigola",
+     "pos": {
+      "az": 55,
+      "dist": 1.4
+     },
+     "parts": [
+      {
+       "id": "L012.1",
+       "say": "შვილო, შაქრო, კარები მიხურე, თორემ ძალიან ცივა.",
+       "emotion": "weak, shivering",
+       "pauseBeforeMs": 900
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L013",
+     "who": "magdana",
+     "pos": {
+      "az": -95,
+      "dist": 2.6,
+      "room": "balcony"
+     },
+     "parts": [
+      {
+       "id": "L013.1",
+       "say": "აბა, თუ მოერევი, ჩემო დათა, შემოიტანე.",
+       "emotion": "calling cheerfully",
+       "pauseBeforeMs": 500
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L014",
+     "who": "shakro",
+     "pos": {
+      "az": 8,
+      "dist": 1.1
+     },
+     "parts": [
+      {
+       "id": "L014.1",
+       "say": "აგერ, დედა-ჩემიც მოდის!..",
+       "emotion": "overjoyed",
+       "pauseBeforeMs": 200
+      }
+     ]
+    },
+    {
+     "type": "direction",
+     "id": "D002",
+     "dir": "შაქრო გარეთ გარბის",
+     "sfx": [
+      {
+       "sound": "steps_quick",
+       "pos": {
+        "az": -85,
+        "dist": 2.4
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n2",
+   "title": "საახალწლო კუნძი",
+   "present": "მაგდანა, დათა, გიგოლა და შაქრო",
+   "ambience": "winter",
+   "items": [
+    {
+     "type": "line",
+     "id": "L015",
+     "who": "data",
+     "pos": {
+      "az": -95,
+      "dist": 2.6,
+      "room": "balcony"
+     },
+     "parts": [
+      {
+       "id": "L015.1",
+       "say": "რა კაი საახალწლო კუნძია, ეს დალოცვილი!.. ღმერთმანი, ისე დაგუგუნდება, რო...",
+       "emotion": "cheerful, hearty"
+      }
+     ]
+    },
+    {
+     "type": "direction",
+     "id": "D003",
+     "dir": "დათა კუნძს ფეხს ჰკრავს",
+     "sfx": [
+      {
+       "sound": "log",
+       "pos": {
+        "az": -95,
+        "dist": 2.6,
+        "room": "balcony"
+       }
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L016",
+     "who": "magdana",
+     "pos": {
+      "az": -95,
+      "dist": 2.6,
+      "room": "balcony"
+     },
+     "parts": [
+      {
+       "id": "L016.1",
+       "say": "მაიცა, შენ გენაცვალე, წელი არ იტკინო, ორივემ ავსწიოთ! აჰა, დაიჭი ე ჯამი!",
+       "emotion": "caring, hurried"
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L017",
+     "who": "narrator",
+     "pos": {
+      "az": 0,
+      "dist": 0.8
+     },
+     "parts": [
+      {
+       "id": "L017.1",
+       "say": "შაქრო იმათ უკან მისდევდა და სიხარულით დასცქეროდა თაფლით სავსე ჯამს. გულმა აღარ მოუთმინა, ჩაჰყო თითი თაფლში და პირისაკენ გააქანა. ვიდრე მაგდანა და დათა სახლში შევიდოდნენ, იმან რამდენჯერმე მოასწრო თითის ჩაყოფა და გალოკვა.",
+       "emotion": "warm, amused storytelling"
+      }
+     ]
+    },
+    {
+     "type": "direction",
+     "id": "D004",
+     "dir": "კუნძი შემოაქვთ",
+     "sfx": [
+      {
+       "sound": "steps_two",
+       "pos": {
+        "az": -85,
+        "dist": 2.4
+       }
+      },
+      {
+       "sound": "log",
+       "pos": {
+        "az": -35,
+        "dist": 1.3
+       }
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L018",
+     "who": "magdana",
+     "pos": {
+      "az": -38,
+      "dist": 1.2
+     },
+     "parts": [
+      {
+       "id": "L018.1",
+       "say": "მადლობელი, ჩემო დათა!",
+       "emotion": "catching her breath, grateful"
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L019",
+     "who": "data",
+     "pos": {
+      "az": -75,
+      "dist": 1.8
+     },
+     "parts": [
+      {
+       "id": "L019.1",
+       "say": "გიგოლა როგორ-ღა არის?",
+       "emotion": "lowering his voice, concerned"
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L020",
+     "who": "magdana",
+     "pos": {
+      "az": -38,
+      "dist": 1.2
+     },
+     "parts": [
+      {
+       "id": "L020.1",
+       "say": "შენი მტერი და დუშმანი იყოს ისე, როგორც გიგოლაა!.. ეს სამი დღეა, წამოჯდომას ვეღარ ახერხებს. გულს ძალიან იტკიებს.",
+       "emotion": "choking back tears, quiet"
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L021",
+     "who": "data",
+     "pos": {
+      "az": -75,
+      "dist": 1.8
+     },
+     "parts": [
+      {
+       "id": "L021.1",
+       "say": "ღმერთი მოწყალეა, კარგად გახდება!",
+       "emotion": "reassuring"
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L022",
+     "who": "gigola",
+     "pos": {
+      "az": 55,
+      "dist": 1.4
+     },
+     "parts": [
+      {
+       "id": "L022.1",
+       "say": "დათა, შენა ხარ, ბიჭო!!. ოხ, დედავ!.. ერთხელ რატომ მაინც არ შამოხვალ, ბიჭო!.. შამოსვლაზე ხომ არ გადაგახდევინებენ?",
+       "emotion": "weak but glad, teasing",
+       "pauseBeforeMs": 600
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L023",
+     "who": "data",
+     "pos": {
+      "az": -75,
+      "dist": 1.8
+     },
+     "parts": [
+      {
+       "id": "L023.1",
+       "say": "განა არ შამოვიდოდი, მაგრამ ეს ოხერი დრო ხელთ ვერ ჩავიგდე.",
+       "emotion": "apologetic, friendly"
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L024",
+     "who": "gigola",
+     "pos": {
+      "az": 55,
+      "dist": 1.4
+     },
+     "parts": [
+      {
+       "id": "L024.1",
+       "say": "ეეჰ!.. გული, გული!.. ბიჭო, იქნება, დედა-შენმა იცოდეს რამე, აბა, ერთი ჰკითხე, შენი ჭირიმე, თორემ, ლამის არის, მოვკვდე... რა ვიცი, იქნება, იმისი ხელი წამლად მექცეს და მოვრჩე...",
+       "emotion": "in pain, pleading, short of breath",
+       "vocal": "<groan>"
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L025",
+     "who": "data",
+     "pos": {
+      "az": -75,
+      "dist": 1.8
+     },
+     "parts": [
+      {
+       "id": "L025.1",
+       "say": "თუ-კი იცის რამე, საროდისოდღა შეინახავს თავის ცოდნას? ამაღამვე ვეტყვი.",
+       "emotion": "warm, firm"
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L026",
+     "who": "gigola",
+     "pos": {
+      "az": 55,
+      "dist": 1.4
+     },
+     "parts": [
+      {
+       "id": "L026.1",
+       "say": "თუ მოვრჩი, ღმერთმანი, იმის სიკეთეს გადავიხდი...",
+       "emotion": "hopeful, weak"
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L027",
+     "who": "magdana",
+     "pos": {
+      "az": -38,
+      "dist": 1.2
+     },
+     "parts": [
+      {
+       "id": "L027.1",
+       "say": "ჰო, ჩემო დათა, არ დაგავიწყდეს, ჩვენებიანთ ბაბალეს დავეკითხე და იმან არაყი მასწავლა: “უთუოდ მჭვალი ედგებაო და არაყი ძალიან არგებსო”. გუშინ-წინ დავალევინე და უფრო უარესად გახდა.",
+       "emotion": "pleading, worried"
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L028",
+     "who": "magdana",
+     "pos": {
+      "az": -60,
+      "dist": 1.0
+     },
+     "parts": [
+      {
+       "id": "L028.1",
+       "say": "მას აქეთ ნახველს სისხლი ამოსდის.",
+       "emotion": "whispering, frightened",
+       "aside": true
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L029",
+     "who": "data",
+     "pos": {
+      "az": -75,
+      "dist": 1.8
+     },
+     "parts": [
+      {
+       "id": "L029.1",
+       "say": "არ დავივიწყებ, ჩემმა მზემ!.. ღამე მშვიდობისათ!",
+       "emotion": "serious, then warm",
+       "pauseBeforeMs": 900
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L030",
+     "who": "gigola",
+     "pos": {
+      "az": 55,
+      "dist": 1.4
+     },
+     "parts": [
+      {
+       "id": "L030.1",
+       "say": "მშვიდობა მოგცეს ღმერთმა!",
+       "emotion": "weak, warm"
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L031",
+     "who": "magdana",
+     "pos": {
+      "az": -38,
+      "dist": 1.2
+     },
+     "parts": [
+      {
+       "id": "L031.1",
+       "say": "ხვალ მოდი, დათა!",
+       "emotion": "warm"
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L032",
+     "who": "data",
+     "pos": {
+      "az": -85,
+      "dist": 2.4
+     },
+     "parts": [
+      {
+       "id": "L032.1",
+       "say": "მოვალ, თუ გოზინაყს მაჭმევ!",
+       "emotion": "joking, cheerful"
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L033",
+     "who": "magdana",
+     "pos": {
+      "az": -38,
+      "dist": 1.2
+     },
+     "parts": [
+      {
+       "id": "L033.1",
+       "say": "მაშ, უგოზინაყოდ როგორ იქნება!",
+       "emotion": "laughing a little"
+      }
+     ]
+    },
+    {
+     "type": "direction",
+     "id": "D005",
+     "dir": "დათა მიდის",
+     "sfx": [
+      {
+       "sound": "steps_away",
+       "pos": {
+        "az": -85,
+        "dist": 2.4
+       }
+      },
+      {
+       "sound": "door_close",
+       "pos": {
+        "az": -85,
+        "dist": 2.4
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n3",
+   "title": "გოზინაყი",
+   "present": "მაგდანა, შაქრო და გიგოლა",
+   "ambience": "winter",
+   "items": [
+    {
+     "type": "line",
+     "id": "L034",
+     "who": "narrator",
+     "pos": {
+      "az": 0,
+      "dist": 0.8
+     },
+     "parts": [
+      {
+       "id": "L034.1",
+       "say": "შაქრო თაფლის ჭამაში ისე იყო გართული, რომ დათას წასვლა ვერ გაიგო და, როცა მაგდანამ თვალი შეასწრო და დაუყვირა, ისე შეკრთა, რომ თითი პირში დარჩა.",
+       "emotion": "warm, amused storytelling"
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L035",
+     "who": "gigola",
+     "pos": {
+      "az": 55,
+      "dist": 1.4
+     },
+     "parts": [
+      {
+       "id": "L035.1",
+       "say": "ადამიანო, ხვალისათვის არას ამზადებ?.. ბედნიერი დღეა... ან მტერი მოვა, ან მოკეთე, ყველას დახვედრა უნდა...",
+       "emotion": "weak, trying to sound cheerful"
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L036",
+     "who": "magdana",
+     "pos": {
+      "az": -38,
+      "dist": 1.2
+     },
+     "parts": [
+      {
+       "id": "L036.1",
+       "say": "ღვთის მოწყალება რაცა გვაქვს, ყველას მოვამზადებ. ქათამს ეხლა მოვხარშავ, გოზინაყსაც გავაკეთებ და სხვა რაღა მოვამზადო? პური კიდევ დღეს გამოვაცხე.",
+       "emotion": "brisk, tender"
+      }
+     ]
+    },
+    {
+     "type": "direction",
+     "id": "D006",
+     "dir": "ცეცხლი ძლიერდება",
+     "sfx": [
+      {
+       "sound": "fire_up",
+       "pos": {
+        "az": -35,
+        "dist": 1.3
+       }
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L037",
+     "who": "narrator",
+     "pos": {
+      "az": 0,
+      "dist": 0.8
+     },
+     "parts": [
+      {
+       "id": "L037.1",
+       "say": "მაგდანამ გააჩაღა ცეცხლი. საახალწლო კუნძმა ტკბილად დაიწყო გუგუნი. შაქრო დედას მოუჯდა გვერდით და იმანაც რჩევა დაუწყო, თუმცა იმდენს არ არჩევდა, რამდენსაც სჭამდა.",
+       "emotion": "warm, cosy storytelling"
+      }
+     ]
+    },
+    {
+     "type": "direction",
+     "id": "D007",
+     "dir": "ნიგვზის გარჩევა",
+     "sfx": [
+      {
+       "sound": "nuts",
+       "pos": {
+        "az": -35,
+        "dist": 1.3
+       },
+       "under": true
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L038",
+     "who": "shakro",
+     "pos": {
+      "az": -12,
+      "dist": 1.0
+     },
+     "parts": [
+      {
+       "id": "L038.1",
+       "say": "დედი, ხვალ ახალწელიწადია? განა დიდ ჩურჩხელებს მომცემ?.. რა კარგია ჩურჩხელა!.. ისეთი ძალიან მიყვარს ჩურჩხელა, ისეთი, ისეთი, რომ არ ვიცი, როგორ!..",
+       "emotion": "excited, dreamy"
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L039",
+     "who": "narrator",
+     "pos": {
+      "az": 0,
+      "dist": 0.8
+     },
+     "parts": [
+      {
+       "id": "L039.1",
+       "say": "მაგდანა-კი რაღაცას ჰფიქრობდა და შაქროს ლაპარაკი არ ესმოდა.",
+       "emotion": "quiet, serious",
+       "pauseBeforeMs": 700
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L040",
+     "who": "shakro",
+     "pos": {
+      "az": -12,
+      "dist": 1.0
+     },
+     "parts": [
+      {
+       "id": "L040.1",
+       "say": "დედი, ხვალ ჩვენებიანთას წავალ და ისინი კამფეტს მომცემენ.",
+       "emotion": "with his mouth full, happy"
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L041",
+     "who": "magdana",
+     "pos": {
+      "az": -38,
+      "dist": 1.2
+     },
+     "parts": [
+      {
+       "id": "L041.1",
+       "say": "წადი, შვილო, ტაფა მომიტანე!",
+       "emotion": "absent-minded, gentle",
+       "pauseBeforeMs": 900
+      }
+     ]
+    },
+    {
+     "type": "direction",
+     "id": "D008",
+     "dir": "ტაფა და თაფლი",
+     "sfx": [
+      {
+       "sound": "steps_quick",
+       "pos": {
+        "az": 20,
+        "dist": 1.8
+       }
+      },
+      {
+       "sound": "pan",
+       "pos": {
+        "az": -35,
+        "dist": 1.3
+       }
+      },
+      {
+       "sound": "honey",
+       "pos": {
+        "az": -35,
+        "dist": 1.3
+       },
+       "under": true
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L042",
+     "who": "narrator",
+     "pos": {
+      "az": 0,
+      "dist": 0.8
+     },
+     "parts": [
+      {
+       "id": "L042.1",
+       "say": "მაგდანამ ჩაასხა შიგ თაფლი და ცეცხლზე შემოდგა. ის ფიქრობდა თავისს ავადმყოფ ქმარზე.",
+       "emotion": "quiet, serious"
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L043",
+     "who": "magdana",
+     "pos": {
+      "az": -30,
+      "dist": 0.7
+     },
+     "parts": [
+      {
+       "id": "L043.1",
+       "say": "ვაი, თუ აღარ მორჩეს და...",
+       "emotion": "whispering to herself, frightened",
+       "aside": true
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L044",
+     "who": "narrator",
+     "pos": {
+      "az": 0,
+      "dist": 0.8
+     },
+     "parts": [
+      {
+       "id": "L044.1",
+       "say": "ახლაც ერთი წყვილი ცრემლი გადმოვარდა მაგდანას და დაჭრილს ნიგოზში ჩავარდა. უეცრად წარმოუდგა გიგოლა კუბოში, თავისი თავი კიდევ - კუბოს თავით, შავებში.",
+       "emotion": "quiet, sorrowful"
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L045",
+     "who": "magdana",
+     "pos": {
+      "az": -38,
+      "dist": 1.2
+     },
+     "parts": [
+      {
+       "id": "L045.1",
+       "say": "ღმერთო, მაშორე! ღმერთო, შენ დამიფარე!..",
+       "emotion": "terrified, praying under her breath",
+       "vocal": "<gasp>"
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L046",
+     "who": "shakro",
+     "pos": {
+      "az": -12,
+      "dist": 1.0
+     },
+     "parts": [
+      {
+       "id": "L046.1",
+       "say": "დედი, დედი, თაფლი გადმოვა!",
+       "emotion": "shouting, alarmed",
+       "overlapMs": 200
+      }
+     ]
+    },
+    {
+     "type": "direction",
+     "id": "D009",
+     "dir": "ტაფას ცეცხლიდან იღებს",
+     "sfx": [
+      {
+       "sound": "pan",
+       "pos": {
+        "az": -35,
+        "dist": 1.3
+       }
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L047",
+     "who": "narrator",
+     "pos": {
+      "az": 0,
+      "dist": 0.8
+     },
+     "parts": [
+      {
+       "id": "L047.1",
+       "say": "შაქროს სიტყვებმა მაგდანა გამოაფხიზლა. საჩქაროდ გადმოიღო ცეცხლიდან ტაფა.",
+       "emotion": "quick storytelling"
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L048",
+     "who": "magdana",
+     "pos": {
+      "az": -38,
+      "dist": 1.2
+     },
+     "parts": [
+      {
+       "id": "L048.1",
+       "say": "მოიცადე, შვილო, თორემ ხელებს დაიფუფქავ.",
+       "emotion": "gentle warning"
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L049",
+     "who": "narrator",
+     "pos": {
+      "az": 0,
+      "dist": 0.8
+     },
+     "parts": [
+      {
+       "id": "L049.1",
+       "say": "შაქრომ იფიქრა:",
+       "emotion": "amused, conspiratorial"
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L050",
+     "who": "shakro",
+     "pos": {
+      "az": 5,
+      "dist": 0.7
+     },
+     "parts": [
+      {
+       "id": "L050.1",
+       "say": "ეხლა-კი ვეღარ დამინახავსო.",
+       "emotion": "whispering slyly",
+       "aside": true,
+       "pauseBeforeMs": 100
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L051",
+     "who": "narrator",
+     "pos": {
+      "az": 0,
+      "dist": 0.8
+     },
+     "parts": [
+      {
+       "id": "L051.1",
+       "say": "და თითი ტაფაში ჩაატაკა. დამწვარი თითი მაშინვე პირისაკენ გააქანა, ეგონა, დამიტკბებაო, მაგრამ თითზე მიკრულმა ცხელმა თაფლმა ტუჩები და ენა დაუდაღა.",
+       "emotion": "amused, then sympathetic",
+       "pauseBeforeMs": 120
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L052",
+     "who": "gigola",
+     "pos": {
+      "az": 55,
+      "dist": 1.4
+     },
+     "parts": [
+      {
+       "id": "L052.1",
+       "say": "რა მოგივიდათ, რა ამბავია?!.",
+       "emotion": "startled, groaning"
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L053",
+     "who": "magdana",
+     "pos": {
+      "az": -38,
+      "dist": 1.2
+     },
+     "parts": [
+      {
+       "id": "L053.1",
+       "say": "რა მოგვივიდა, ამასა და ამის თავს, კარგი რამ ეს არის! წუწკი კატასავით, საცა არა მგონია, თითს წაჰყოფს.",
+       "emotion": "scolding with love"
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L054",
+     "who": "gigola",
+     "pos": {
+      "az": 55,
+      "dist": 1.4
+     },
+     "parts": [
+      {
+       "id": "L054.1",
+       "say": "მოდი ჩემთან, შვილო! რაღას მოსჯდომიხარ და არ დაიძინებ, დილაზე ადრე უნდა ადგე... ჩვენი მეკვლე შენ იქნები.",
+       "emotion": "very tender, tired",
+       "pauseBeforeMs": 800
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n4",
+   "title": "ბაიყუში",
+   "present": "მაგდანა და გიგოლა",
+   "ambience": "winter",
+   "items": [
+    {
+     "type": "line",
+     "id": "L055",
+     "who": "narrator",
+     "pos": {
+      "az": 0,
+      "dist": 0.8
+     },
+     "parts": [
+      {
+       "id": "L055.1",
+       "say": "შაქროს არ ეძინებოდა, მაგრამ რას იზამდა, ხმის ამოუღებლივ წავიდა მამისაკენ და გვერდით მიუწვა. მოუვიდა ძილი და ცოტა ხნის შემდეგ ტკბილად ამოუშვა ხვრინვა.",
+       "emotion": "hushed, slow storytelling"
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L056",
+     "who": "narrator",
+     "pos": {
+      "az": 0,
+      "dist": 0.8
+     },
+     "parts": [
+      {
+       "id": "L056.1",
+       "say": "მაგდანა-კი ისევ ბუხართან იჯდა თავ-ჩაკიდული. არც გიგოლა იყო დამშვიდებული. გიგოლას ისე თავისი თავი არ ენანებოდა, როგორც თავისი ცოლშვილი.",
+       "emotion": "hushed, slow storytelling",
+       "pauseBeforeMs": 1200
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L057",
+     "who": "gigola",
+     "pos": {
+      "az": 40,
+      "dist": 0.7
+     },
+     "parts": [
+      {
+       "id": "L057.1",
+       "say": "აბა, ჩემს ქვრივსა და ობოლს ვინ მოუვლის!",
+       "emotion": "whispering, despairing",
+       "aside": true,
+       "pauseBeforeMs": 700
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L058",
+     "who": "narrator",
+     "pos": {
+      "az": 0,
+      "dist": 0.8
+     },
+     "parts": [
+      {
+       "id": "L058.1",
+       "say": "გაახილა თვალები და მძიმედ გადმოჰხედა მაგდანას. იმისს მშვენიერს სახეს ცეცხლის ალზედ ლაპლაპი გაჰქონდა.",
+       "emotion": "hushed, tender"
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L059",
+     "who": "gigola",
+     "pos": {
+      "az": 40,
+      "dist": 0.7
+     },
+     "parts": [
+      {
+       "id": "L059.1",
+       "say": "განა, მაგდანა სხვაზედ გამცვლის?!. ჩემს სიკვდილს შემდეგ სხვას დაუწყებს ხვევნას?! არა, მაგდანა ამას არ იზამს. მაგდანას ისე ვუყვარვარ, რომ სხვაზედ არ გამცვლის!..",
+       "emotion": "whispering, jealous, then reassuring himself",
+       "aside": true,
+       "pauseBeforeMs": 700
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L060",
+     "who": "gigola",
+     "pos": {
+      "az": 40,
+      "dist": 0.7
+     },
+     "parts": [
+      {
+       "id": "L060.1",
+       "say": "თუ არ გათხოვდა, მაშ რითი ირჩინოს თავი, რითი გამოზარდოს ობოლი... ვაიმე!",
+       "emotion": "whispering, realising, breaking",
+       "aside": true,
+       "pauseBeforeMs": 1300
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L061",
+     "who": "narrator",
+     "pos": {
+      "az": 0,
+      "dist": 0.8
+     },
+     "parts": [
+      {
+       "id": "L061.1",
+       "say": "დახუჭა თვალები და ხმის ამოუღებლივ შეევედრა ღმერთს:",
+       "emotion": "hushed",
+       "pauseBeforeMs": 700
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L062",
+     "who": "gigola",
+     "pos": {
+      "az": 40,
+      "dist": 0.7
+     },
+     "parts": [
+      {
+       "id": "L062.1",
+       "say": "ღმერთო, მიშველე...",
+       "emotion": "barely audible prayer",
+       "aside": true
+      }
+     ]
+    },
+    {
+     "type": "direction",
+     "id": "D010",
+     "dir": "ბაიყუში: „ჭივ-ჭავ!“",
+     "sfx": [
+      {
+       "sound": "silence",
+       "pos": {
+        "az": 120,
+        "dist": 5,
+        "room": "balcony"
+       }
+      },
+      {
+       "sound": "owl",
+       "pos": {
+        "az": 120,
+        "dist": 5,
+        "room": "balcony"
+       }
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L063",
+     "who": "narrator",
+     "pos": {
+      "az": 0,
+      "dist": 0.8
+     },
+     "parts": [
+      {
+       "id": "L063.1",
+       "say": "ცოლიცა და ქმარიც ამ ხმაზედ შეკრთნენ, გაფითრდნენ.",
+       "emotion": "hushed, ominous",
+       "pauseBeforeMs": 500
+      }
+     ]
+    },
+    {
+     "type": "direction",
+     "id": "D011",
+     "dir": "ბაიყუში: „ჭივ-ჭაუ!“",
+     "sfx": [
+      {
+       "sound": "owl",
+       "pos": {
+        "az": 120,
+        "dist": 5,
+        "room": "balcony"
+       }
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L064",
+     "who": "gigola",
+     "pos": {
+      "az": 55,
+      "dist": 1.4
+     },
+     "parts": [
+      {
+       "id": "L064.1",
+       "say": "გათავდა!..",
+       "emotion": "hollow, terrified",
+       "pauseBeforeMs": 500
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L065",
+     "who": "magdana",
+     "pos": {
+      "az": -38,
+      "dist": 1.2
+     },
+     "parts": [
+      {
+       "id": "L065.1",
+       "say": "ფუი, დაგწყევლოს წმინდა გიორგიმ!..",
+       "emotion": "furious, frightened",
+       "pauseBeforeMs": 150
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L066",
+     "who": "magdana",
+     "pos": {
+      "az": -38,
+      "dist": 1.2
+     },
+     "parts": [
+      {
+       "id": "L066.1",
+       "say": "აბა თუ ხმა გაიწყვიტოს იმ წყეულმა!",
+       "emotion": "angry, trembling"
+      }
+     ]
+    },
+    {
+     "type": "direction",
+     "id": "D012",
+     "dir": "მაგდანა კარისკენ მიდის",
+     "sfx": [
+      {
+       "sound": "steps_quick",
+       "pos": {
+        "az": -60,
+        "dist": 1.8
+       }
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L067",
+     "who": "gigola",
+     "pos": {
+      "az": 55,
+      "dist": 1.4
+     },
+     "parts": [
+      {
+       "id": "L067.1",
+       "say": "სად მიხვალ?",
+       "emotion": "faint, frightened",
+       "pauseBeforeMs": 100
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L068",
+     "who": "magdana",
+     "pos": {
+      "az": -70,
+      "dist": 1.9
+     },
+     "parts": [
+      {
+       "id": "L068.1",
+       "say": "ის წყეული მინდა გავაფრთხო.",
+       "emotion": "holding back tears"
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L069",
+     "who": "gigola",
+     "pos": {
+      "az": 55,
+      "dist": 1.4
+     },
+     "parts": [
+      {
+       "id": "L069.1",
+       "say": "ეხლა... ეხლა თუნდ გააფრთხე და თუნდ ნუ!.. ქალო, აქ მოდი!..",
+       "emotion": "crying quietly, giving up",
+       "pauseBeforeMs": 900
+      }
+     ]
+    },
+    {
+     "type": "direction",
+     "id": "D013",
+     "dir": "მაგდანა ბრუნდება",
+     "sfx": [
+      {
+       "sound": "steps_in",
+       "pos": {
+        "az": 20,
+        "dist": 1.5
+       }
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L070",
+     "who": "narrator",
+     "pos": {
+      "az": 0,
+      "dist": 0.8
+     },
+     "parts": [
+      {
+       "id": "L070.1",
+       "say": "ხმის ამოუღებლივ, ცრემლიანის თვალებით ერთმანეთს შესცქეროდნენ ცოლ-ქმარი.",
+       "emotion": "hushed, very slow"
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L071",
+     "who": "gigola",
+     "pos": {
+      "az": 55,
+      "dist": 1.4
+     },
+     "parts": [
+      {
+       "id": "L071.1",
+       "say": "მშვიდობით, ჩემო მაგდან!",
+       "emotion": "tender farewell, voice breaking",
+       "pauseBeforeMs": 1800
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L072",
+     "who": "narrator",
+     "pos": {
+      "az": 0,
+      "dist": 0.8
+     },
+     "parts": [
+      {
+       "id": "L072.1",
+       "say": "გიგოლამ მოჰხვია ორივე ხელი, რაც ძალი და ღონე ჰქონდა, მიიკრა გულზე. დიდხანს იყვნენ ესე. ახლა აღარ ესმოდათ ბაიყუშის ძახილი.",
+       "emotion": "hushed, tender, slow",
+       "pauseBeforeMs": 1500
+      }
+     ]
+    },
+    {
+     "type": "direction",
+     "id": "D014",
+     "dir": "ბაიყუში, შორს",
+     "sfx": [
+      {
+       "sound": "owl",
+       "pos": {
+        "az": 150,
+        "dist": 9,
+        "room": "balcony"
+       },
+       "gainDb": -4
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L073",
+     "who": "narrator",
+     "pos": {
+      "az": 0,
+      "dist": 0.8
+     },
+     "parts": [
+      {
+       "id": "L073.1",
+       "say": "მაგრამ, დახეთ!.. გიგოლას ბედმა ჩქარა უმტყუნა!",
+       "emotion": "quiet, sorrowful",
+       "pauseBeforeMs": 900
+      }
+     ]
+    },
+    {
+     "type": "direction",
+     "id": "D015",
+     "dir": "მამალი ყივის",
+     "sfx": [
+      {
+       "sound": "silence",
+       "pos": {
+        "az": 120,
+        "dist": 5,
+        "room": "balcony"
+       }
+      },
+      {
+       "sound": "rooster",
+       "pos": {
+        "az": -120,
+        "dist": 5,
+        "room": "balcony"
+       }
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "id": "L074",
+     "who": "narrator",
+     "pos": {
+      "az": 0,
+      "dist": 0.8
+     },
+     "parts": [
+      {
+       "id": "L074.1",
+       "say": "გრძნობა დაჰკარგა და, პირველად რომ მამალმა შეჰყივლა, სული განუტევა.",
+       "emotion": "very quiet, simple, final",
+       "pauseBeforeMs": 1200
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

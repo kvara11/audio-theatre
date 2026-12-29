@@ -1,0 +1,7 @@
+{
+  "currency": "₾",
+  "plays": [
+    { "slug": "akhaltsli", "opens": "now", "price": 5 },
+    { "slug": "darispani", "opens": "soon", "price": 5 }
+  ]
+}

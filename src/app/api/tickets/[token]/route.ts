@@ -1,11 +1,11 @@
-import { cookies } from "next/headers";
 import { db } from "@/lib/db";
 import { json } from "@/lib/server";
-export async function DELETE(_: Request, { params }: { params: Promise<{ token: string }> }) {
-  const { token } = await params, d = db();
-  const t = d.prepare("SELECT number FROM tickets WHERE token=?").get(token) as { number: number } | undefined;
-  if (!t) return json({ error: "missing" }, 404);
-  d.transaction(() => { d.prepare("UPDATE listeners SET ticket=NULL WHERE ticket=?").run(t.number); d.prepare("DELETE FROM tickets WHERE number=?").run(t.number); })();
-  (await cookies()).delete("ticket");
-  return json({ ok: true });
+import { byToken, claim, forget } from "@/lib/tickets";
+type P = { params: Promise<{ token: string }> };
+/** ბილეთის გახსნა ამ მოწყობილობაზე. GET-ით არ ხდება: ფოსტის პროგრამები ბმულებს თვითონ ხსნიან და ადგილს დაიკავებდნენ */
+export async function POST(_: Request, { params }: P) { const t = byToken((await params).token); if (!t) return json({ error: "missing" }, 404); await claim(t); return json({ ok: true }); }
+export async function DELETE(_: Request, { params }: P) {
+  const t = byToken((await params).token), d = db(); if (!t) return json({ error: "missing" }, 404);
+  d.transaction(() => { d.prepare("UPDATE visits SET ticket=NULL WHERE ticket=?").run(t.number); d.prepare("UPDATE orders SET email=NULL WHERE play=? AND (ticket=? OR email=?)").run(t.play, t.number, t.email); d.prepare("DELETE FROM tickets WHERE number=?").run(t.number); })();
+  await forget(t.token); return json({ ok: true });
 }

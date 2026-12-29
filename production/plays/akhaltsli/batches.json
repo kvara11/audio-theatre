@@ -1,0 +1,8 @@
+[
+ { "name": "narrator", "parts": ["narrator:*"] },
+ { "name": "door", "parts": ["n1:gigola,shakro"] },
+ { "name": "log", "parts": ["n1:magdana", "L015-L016", "L018-L021", "L027-L029", "L031-L033"] },
+ { "name": "friend", "parts": ["L022-L026", "L030"] },
+ { "name": "honey", "parts": ["n3:magdana,shakro"] },
+ { "name": "owl", "parts": ["n3:gigola", "n4:gigola,magdana"] }
+]

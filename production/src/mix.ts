@@ -4,11 +4,11 @@
  *   npm run mix -- --scene s16,s17 --name test    ნაწყვეტი → build/test
  */
 import fs from "node:fs"; import path from "node:path"; import { spawnSync } from "node:child_process"; import { parseArgs } from "node:util";
-import type { Cue, SceneMark } from "../../src/lib/release.ts"; import { decode, ff, SR, writeWav } from "./wav.ts"; import { hash, loadCast, loadScript, loadTakes, P, pick, type SayPart } from "./store.ts"; import type { Position, SfxCue } from "./types.ts";
+import type { Cue, SceneMark } from "../../src/lib/release.ts"; import { gapBefore } from "../../src/audio/index.ts"; import { loadLines } from "./dialogue.ts"; import { decode, ff, SR, writeWav } from "./wav.ts"; import { type CastEntry, loadCast, loadScript, loadTakes, P, pick, type SayPart } from "./store.ts"; import type { Position, SfxCue } from "./types.ts";
 const { values: a } = parseArgs({ options: { scene: { type: "string" }, name: { type: "string", default: "full" }, provider: { type: "string" }, bare: { type: "boolean" }, partial: { type: "boolean" } } });
 const cfg = JSON.parse(fs.readFileSync(P("mix.json"), "utf8")), out = P("build", a.name!); fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(path.join(out, "tmp"), { recursive: true });
-const db = (x: number) => 10 ** (x / 20), script = loadScript(), cast = loadCast(), takes = loadTakes(), want = a.scene?.split(","), scenes = script.scenes.filter((s) => !want || want.includes(s.id));
-const hrtfEq = fs.readFileSync(P("assets/hrtf-eq.txt"), "utf8").trim(), sofa = P("assets/MIT_KEMAR_normal_pinna.sofa"), rnd = (s: string) => parseInt(hash(s).slice(0, 6), 16) / 0xffffff;
+const db = (x: number) => 10 ** (x / 20), script = loadScript(), cast = loadCast(), takes = loadTakes(), lines = loadLines(a.provider), choose = (p: SayPart, c: CastEntry) => pick(p, takes, c, a.provider ?? c.provider ?? "zonos", undefined, lines.get(p.id)), want = a.scene?.split(","), scenes = script.scenes.filter((s) => !want || want.includes(s.id));
+const hrtfEq = fs.readFileSync(P("assets/hrtf-eq.txt"), "utf8").trim(), sofa = P("assets/MIT_KEMAR_normal_pinna.sofa");
 
 interface Ev { x: Float32Array; at: number; pos: Position; gain: number }
 const evs: Ev[] = [], cues: Cue[] = [], marks: { name: string; at: number }[] = [], sceneMarks: SceneMark[] = [], amb: { kind: string; from: number }[] = [], missing: string[] = [];
@@ -38,15 +38,15 @@ function playSfx(list: SfxCue[] = []) {
   if (list.some((c) => c.sound === "garmon_dance_a" || c.sound === "garmon_dance_b")) t += 3.2; // ცეკვა ჯერ მარტო ისმის
 }
 for (const [si, scene] of scenes.entries()) {
-  if (si) t += cfg.gaps.sceneMs / 1000; sceneMarks.push({ id: scene.id, title: scene.title, present: scene.present, start: si ? +t.toFixed(2) : 0 }); amb.push({ kind: scene.ambience ?? "evening", from: si ? t : 0 }); let last = "";
+  if (si) t += cfg.gaps.sceneMs / 1000; sceneMarks.push({ id: scene.id, title: scene.title, present: scene.present, start: si ? +t.toFixed(2) : 0 }); amb.push({ kind: scene.ambience ?? "evening", from: si ? t : 0 }); let last: SayPart | null = null;
   for (const item of scene.items) {
     if (item.type === "direction") { playSfx(item.sfx); continue; } let first = true;
     for (const p of item.parts) {
       if ("dir" in p) { playSfx(p.sfx); if (p.pauseMs) t += p.pauseMs / 1000; continue; }
-      const c = cast[item.who], take = pick(p as SayPart, takes, c, a.provider ?? c.provider ?? "zonos"); if (!take) { missing.push(p.id); continue; }
-      const { y, env, pk } = voice(take.file, !!p.aside, p.gainDb), gap = p.pauseBeforeMs ?? (first ? cfg.gaps.lineMs + (rnd(p.id) - 0.5) * 2 * cfg.gaps.spreadMs : cfg.gaps.partMs); t += (last || !first ? gap : 0) / 1000 - (p.overlapMs ?? 0) / 1000;
+      const c = cast[item.who], take = choose(p as SayPart, c); if (!take) { missing.push(p.id); continue; }
+      const { y, env, pk } = voice(take.file, !!p.aside, p.gainDb), gap = gapBefore(p, first, cfg.gaps, last); t += (last || !first ? gap : 0) / 1000 - (p.overlapMs ?? 0) / 1000;
       const pos = p.pos ?? item.pos ?? { az: 0, dist: 1.4 }, dur = y.length / SR; evs.push({ x: y, at: t, pos, gain: 1 });
-      cues.push({ id: p.id, who: item.who, scene: si, start: +t.toFixed(2), end: +(t + dur).toFixed(2), az: pos.az, dist: pos.dist, text: p.say, segs: segments(p.original ?? p.say, t, env, pk) }); t += dur; first = false; last = p.id;
+      cues.push({ id: p.id, who: item.who, scene: si, start: +t.toFixed(2), end: +(t + dur).toFixed(2), az: pos.az, dist: pos.dist, text: p.say, segs: segments(p.original ?? p.say, t, env, pk) }); t += dur; first = false; last = p;
     }
   }
 }
@@ -92,5 +92,5 @@ for (const [name, b] of [["binaural", bin], ["stereo", ste]] as const) {
   for (let i = 0; i < 4; i++) { ff(["-i", T("pre.wav"), "-af", `volume=${g.toFixed(2)}dB,aresample=192000,alimiter=limit=${db(cfg.target.truePeak - 0.6).toFixed(4)}:attack=4:release=90:level=disabled,aresample=48000`, "-c:a", "pcm_s24le", final]); m = measure(final); if (Math.abs(m.lufs - cfg.target.lufs) < 0.15) break; g += cfg.target.lufs - m.lufs; }
   loud[name] = m; console.log(`${name}: ${m.lufs} LUFS, პიკი ${m.peak} dBTP, დიაპაზონი ${m.lra} LU`);
 }
-const voices = Object.entries(cast).filter(([w]) => cues.some((c) => c.who === w)).map(([w]) => { const used = [...new Set(cues.filter((c) => c.who === w).map((c) => { const p = script.scenes.flatMap((s) => s.items).flatMap((i) => (i.type === "line" ? i.parts : [])).find((x) => x.id === c.id) as SayPart; return pick(p, takes, cast[w as keyof typeof cast], a.provider ?? cast[w as keyof typeof cast].provider ?? "zonos")!; }).map((k) => `${k.kind}|${k.model}`))]; return { character: w, kind: used.some((u) => u.startsWith("ai")) ? "ai" : "human", credit: used.map((u) => u.split("|")[1]).join(", ") }; });
+const voices = Object.entries(cast).filter(([w]) => cues.some((c) => c.who === w)).map(([w]) => { const used = [...new Set(cues.filter((c) => c.who === w).map((c) => { const p = script.scenes.flatMap((s) => s.items).flatMap((i) => (i.type === "line" ? i.parts : [])).find((x) => x.id === c.id) as SayPart; return choose(p, cast[w as keyof typeof cast])!; }).map((k) => `${k.kind}|${k.model}`))]; return { character: w, kind: used.some((u) => u.startsWith("ai")) ? "ai" : "human", credit: used.map((u) => u.split("|")[1]).join(", ") }; });
 fs.writeFileSync(path.join(out, "mix.json"), JSON.stringify({ durationMs: Math.round(total * 1000), scenes: sceneMarks, cues, marks, loud, voices, missing }, null, 1)); fs.rmSync(path.join(out, "tmp"), { recursive: true });

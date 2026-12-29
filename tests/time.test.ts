@@ -12,6 +12,6 @@ describe("სინქრონი", () => {
   it("საათის ცდომილება ყველაზე სწრაფი პასუხით ითვლება", () => { const r = clockOffset([{ sent: 0, received: 900, server: 10_100 }, { sent: 1000, received: 1040, server: 11_020 }]); expect(r).toEqual({ offset: 10_000, rtt: 40 }); });
 });
 describe("თარიღი ქართულად", () => {
-  it("თბილისის დროით", () => { expect(dateParts(T)).toMatchObject({ day: "9 იანვარს", weekday: "შაბათს", time: "20:00" }); expect(when(Date.parse("2027-01-09T21:30:00Z"))).toBe("10 იანვარს, კვირას, 01:30-ზე თბილისის დროით"); });
+  it("თბილისის დროით", () => { expect(dateParts(T)).toMatchObject({ day: "9 იანვარს", weekday: "შაბათს", time: "20:00" }); /* \u2060 უხილავია: „01:30-ზე“ ორ ხაზად რომ არ გაიყოს */ expect(when(Date.parse("2027-01-09T21:30:00Z"))).toBe("10 იანვარს, კვირას, 01:30\u2060-\u2060ზე თბილისის დროით"); });
   it("უკუთვლა", () => expect(countdown(90_061_000)).toEqual({ days: 1, hours: 1, minutes: 1, seconds: 1 }));
 });

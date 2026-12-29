@@ -8,18 +8,21 @@ export const gemini: TtsProvider = {
   estimateUsd: (chars) => { const p = usdPerM(); return ((chars / CHARS_PER_SEC) * 25 * p.out + chars * p.in) / 1e6; },
   ready: () => (process.env.GEMINI_API_KEY ? null : "GEMINI_API_KEY აკლია .env-ს"),
   async generate(r) {
-    const v = r.voice as { voice?: string; persona?: string }; if (!v.voice) throw new Error(`cast.json: ${r.who} → gemini.voice ცარიელია`);
-    const style = `${v.persona ?? ""} Rural Imeretian Georgian, stage comedy of 1903, natural and unhurried, never announcer-like. ${r.emotion}.`.trim();
-    const body = { model: MODEL, input: [{ type: "user_input", content: [{ type: "text", text: r.text, annotations: [{ type: "speech_metadata", style }] }] }], response_format: { type: "audio" }, generation_config: { speech_config: [{ voice: v.voice }] } };
+    const v = r.voice as { voice?: string; persona?: string; style?: string }; if (!v.voice) throw new Error(`cast.json: ${r.who} → gemini.voice ცარიელია`);
+    // Google-ის რჩევა: მოკლე style. ასაკი, სახელი და გრძელი პერსონა ხმას არყევს
+    const style = [v.style, r.emotion].filter(Boolean).join(", "), text = r.vocal ? `${r.vocal} ${r.text}` : r.text;
+    const body = { model: MODEL, input: [{ type: "user_input", content: [{ type: "text", text, annotations: [{ type: "speech_metadata", style }] }] }], response_format: { type: "audio" }, generation_config: { speech_config: [{ voice: v.voice }] } };
     for (let i = 0; ; i++) {
       const res = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", { method: "POST", headers: { "x-goog-api-key": process.env.GEMINI_API_KEY!, "Content-Type": "application/json" }, body: JSON.stringify(body) });
       if (res.ok) {
         const j = (await res.json()) as { steps?: { type: string; content?: { type: string; data?: string }[] }[] };
         const data = j.steps?.filter((s) => s.type === "model_output").flatMap((s) => s.content ?? []).filter((c) => c.type === "audio").at(-1)?.data;
-        if (!data) throw new Error("Gemini: პასუხში აუდიო არ არის"); fs.writeFileSync(r.out, Buffer.from(data, "base64")); return { voice: v.voice, style };
+        if (!data) throw new Error("Gemini: პასუხში აუდიო არ არის"); fs.writeFileSync(r.out, Buffer.from(data, "base64")); return { voice: v.voice, style, ...(r.vocal ? { vocal: r.vocal } : {}) };
       }
-      if ((res.status === 429 || res.status >= 500) && i < 5) { await new Promise((f) => setTimeout(f, 1500 * 2 ** i)); continue; }
-      throw new Error(`Gemini ${res.status}: ${(await res.text()).slice(0, 300)}`);
+      const err = (await res.text()).slice(0, 400), wait = err.match(/retry in ([\d.]+)\s*(ms|s|m|h)?/i), sec = wait ? Number(wait[1]) * ({ ms: 0.001, s: 1, m: 60, h: 3600 }[wait[2] ?? "s"] ?? 1) : 2 ** i;
+      // უფასო რეჟიმი: წუთში 3 მოთხოვნა. იმდენს ველოდებით, რამდენსაც თვითონ გვეუბნება; დღიურ ლიმიტზე ვჩერდებით
+      if ((res.status === 429 || res.status >= 500) && i < 12 && sec <= 120 && !/per day/i.test(err)) { await new Promise((f) => setTimeout(f, (sec + 1) * 1000)); continue; }
+      throw new Error(`Gemini ${res.status}: ${err}`);
     }
   },
 };

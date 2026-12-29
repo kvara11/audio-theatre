@@ -17,6 +17,8 @@ consent/
 /media/
 /production/takes/
 /production/build/
+/production/plays/*/takes/
+/production/plays/*/build/
 /production/sfx/
 /production/local-tts/.venv/
 /production/local-tts/models/

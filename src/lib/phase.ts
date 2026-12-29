@@ -2,9 +2,11 @@
 export type Phase = "announced" | "foyer" | "live" | "open";
 export const FOYER_MS = 15 * 60_000;
 
-export interface Show { premiereAt: number | null; durationMs: number }
+/** always: პრემიერის საათი არ აქვს, ბილეთით ნებისმიერ დროს ისმინება */
+export interface Show { premiereAt: number | null; durationMs: number; always?: boolean }
 
-export function phaseAt(now: number, { premiereAt, durationMs }: Show): Phase {
+export function phaseAt(now: number, { premiereAt, durationMs, always }: Show): Phase {
+  if (always) return "open";
   if (premiereAt === null) return "announced";
   if (now < premiereAt - FOYER_MS) return "announced";
   if (now < premiereAt) return "foyer";
