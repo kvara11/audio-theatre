@@ -1,0 +1,46 @@
+# საიდუმლო: გასაღებები და პაროლები
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# პირადი: მსმენელების მონაცემები, წერილები, მსახიობების თანხმობები და ჩანაწერები
+/data/
+*.db
+*.db-shm
+*.db-wal
+consent/
+/production/human/
+
+# დიდი ხმოვანი ფაილები და მოდელები (~12 GB). git-ში არ ინახება, ცალკე სარეზერვო ასლი სჭირდება
+/media/
+/production/takes/
+/production/build/
+/production/sfx/
+/production/local-tts/.venv/
+/production/local-tts/models/
+/marketing/out/
+/marketing/video/out/
+/marketing/video/public/*.wav
+
+# პროგრამის მიერ შექმნილი
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+__pycache__/
+*.pyc
+coverage/
+test-results/
+playwright-report/
+*.log
+*.tmp
+
+# პირადი პარამეტრები და სისტემური ფაილები
+.claude/settings.local.json
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp

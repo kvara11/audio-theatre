@@ -1,0 +1,49 @@
+{
+  "name": "audio-theatre",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "rehearsal": "tsx tests/rehearsal.ts",
+    "sfx": "tsx production/src/sfx.ts",
+    "assets": "tsx scripts/public-assets.ts",
+    "voices": "tsx production/src/generate.ts",
+    "verify": "tsx production/src/verify.ts",
+    "take": "tsx production/src/take.ts",
+    "mix": "tsx production/src/mix.ts",
+    "package": "tsx production/src/package.ts",
+    "approve": "tsx production/src/approve.ts",
+    "voice-test": "tsx production/src/voice-test.ts",
+    "a11y": "tsx tests/a11y.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/noto-sans-georgian": "^6.0.1",
+    "@fontsource-variable/noto-serif-georgian": "^6.0.0",
+    "@fontsource/firago": "^6.0.0",
+    "better-sqlite3": "^13.2.0",
+    "hls.js": "^1.7.5",
+    "next": "^16.5.3",
+    "nodemailer": "^11.4.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^26.6.12",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "axe-core": "^4.14.1",
+    "playwright": "^1.66.1",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

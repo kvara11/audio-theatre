@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: pause-change-no-regeneration
+expected_outcome: |
+  ცვლის pauseBeforeMs-ს script.json-ში და მიქსს თავიდან აკეთებს, ხმას კი არ აგენერირებს

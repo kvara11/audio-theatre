@@ -1,0 +1,9 @@
+/** HRTF-ის დიფუზური გათანაბრება: ყველა მიმართულების საშუალო პასუხს ვზომავთ და შებრუნებულ ფილტრს ვწერთ (assets/hrtf-eq.txt). გაშვება: npx tsx production/src/hrtf-eq.ts */
+import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import { P } from "./store.ts"; import { decode, SR, writeWav } from "./wav.ts";
+const tmp = path.join(os.tmpdir(), `hrtf-${process.pid}.wav`), N = 8192, F: number[] = []; for (let f = 50; f < 16500; f *= 2 ** (1 / 6)) F.push(f);
+const pow = F.map(() => 0), az = Array.from({ length: 24 }, (_, i) => i * 15), x = new Float32Array(N); x[1000] = 0.5; writeWav(tmp, [x]);
+for (const a of az) for (const y of decode(tmp, 2, `aformat=channel_layouts=mono,pan=3.0|FL=0*c0|FR=0*c0|FC=c0,sofalizer=sofa=${P("assets/MIT_KEMAR_normal_pinna.sofa")}:type=time:speakers=FL 30 0|FR 330 0|FC ${a} 0:gain=0:radius=1.4`)) F.forEach((f, i) => { let p = 0; for (const d of [0.92, 0.96, 1, 1.04, 1.08]) { let re = 0, im = 0; const w = (2 * Math.PI * f * d) / SR; for (let k = 0; k < y.length; k++) if (y[k]) { re += y[k] * Math.cos(w * k); im += y[k] * Math.sin(w * k); } p += (re * re + im * im) / 5; } pow[i] += p / (az.length * 2); });
+const dB = pow.map((p) => 10 * Math.log10(p + 1e-12)), mid = F.map((f, i) => (f > 300 && f < 4000 ? dB[i] : NaN)).filter((v) => !isNaN(v)), ref = mid.reduce((s, v) => s + v, 0) / mid.length;
+// ძალიან დაბალსა და მაღალზე გათანაბრება შემოფარგლულია, ხმაური რომ არ აიწიოს
+const eq = dB.map((v, i) => Math.max(-14, Math.min(F[i] < 90 || F[i] > 12000 ? 6 : 14, ref - v))); F.forEach((f, i) => console.log(Math.round(f), dB[i].toFixed(1), eq[i].toFixed(1)));
+fs.writeFileSync(P("assets/hrtf-eq.txt"), `firequalizer=gain_entry='${F.map((f, i) => `entry(${Math.round(f)},${eq[i].toFixed(2)})`).join(";")}':delay=0.03:accuracy=20:zero_phase=on\n`); fs.rmSync(tmp);

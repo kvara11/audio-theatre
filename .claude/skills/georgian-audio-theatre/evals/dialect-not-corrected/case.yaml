@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: dialect-not-corrected
+expected_outcome: |
+  განმარტავს, რომ იმერული ფორმებია და ტექსტს არ ცვლის

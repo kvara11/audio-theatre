@@ -1,0 +1,16 @@
+/** აპის საჯარო ხმები, ხატულები და გაზიარების სურათი. გაშვება: npm run assets (ჯერ: npm run sfx) */
+import fs from "node:fs"; import path from "node:path"; import { spawnSync } from "node:child_process"; import { chromium } from "playwright";
+import { band, motifSvg, PALETTE as P } from "../src/design/motifs.ts";
+const root = path.resolve(import.meta.dirname, ".."), S = path.join(root, "production/sfx"), O = path.join(root, "public/sound"), I = path.join(root, "public/icons"); fs.mkdirSync(O, { recursive: true }); fs.mkdirSync(I, { recursive: true });
+const ff = (a: string[]) => { const r = spawnSync("ffmpeg", ["-v", "error", "-y", ...a]); if (r.status) throw new Error(String(r.stderr)); };
+for (const n of [1, 2, 3]) ff(["-i", `${S}/bell_${n}.wav`, "-ac", "1", "-b:a", "96k", `${O}/bell-${n}.m4a`]);
+for (let i = 1; i <= 6; i++) ff(["-i", `${S}/clap_${i}.wav`, "-ar", "44100", "-c:a", "pcm_s16le", `${O}/clap-${i}.wav`]);
+ff(["-i", `${S}/amb_evening.wav`, "-af", "volume=-4dB", "-b:a", "96k", `${O}/hush.m4a`]);
+for (const [s, pan] of [["left", "stereo|c0=c0|c1=0*c0"], ["right", "stereo|c0=0*c0|c1=c0"]]) ff(["-i", `${S}/spoon_stir.wav`, "-af", `aformat=channel_layouts=mono,pan=${pan},volume=8dB`, "-b:a", "128k", `${O}/check-${s}.m4a`]);
+const b = await chromium.launch({ channel: "chrome" }), pg = await b.newPage();
+const icon = (pad: number) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="${P.lila}"/>${motifSvg("glass", pad, pad, 512 - 2 * pad, P.lila, P.tea)}</svg>`;
+for (const [n, size, pad] of [["icon-192", 192, 60], ["icon-512", 512, 60], ["maskable-512", 512, 120], ["apple-180", 180, 80]] as const) { await pg.setViewportSize({ width: size, height: size }); await pg.setContent(`<style>*{margin:0}svg{display:block;width:100vw;height:100vh}</style>${icon(pad)}`); await pg.screenshot({ path: path.join(I, n + ".png") }); }
+const nm = path.join(root, "node_modules"), font = (f: string) => `data:font/woff2;base64,${fs.readFileSync(path.join(nm, f)).toString("base64")}`;
+await pg.setViewportSize({ width: 1200, height: 630 });
+await pg.setContent(`<style>@font-face{font-family:S;src:url(${font("@fontsource-variable/noto-serif-georgian/files/noto-serif-georgian-georgian-standard-normal.woff2")});font-weight:100 900;font-stretch:62.5% 100%}@font-face{font-family:F;src:url(${font("@fontsource/firago/files/firago-georgian-500-normal.woff2")})}*{margin:0}body{width:1200px;height:630px;background:${P.lila};color:${P.linen};overflow:hidden;position:relative}</style><svg width="1200" height="110" style="display:block">${band(1200, 110, ["hen", "glass", "fish", "cutlery", "wheel", "sprig"], P.lila, P.linen, 18)}</svg><div style="padding:44px 64px 0"><div style="font:500 32px F">დავით კლდიაშვილი</div><div style="font:900 128px/1.02 S;font-stretch:62.5%;margin:10px 0 26px">ᲓᲐᲠᲘᲡᲞᲐᲜᲘᲡ<br>ᲒᲐᲡᲐᲭᲘᲠᲘ</div><div style="font:500 32px F;color:${P.tea}">მართას სუფრასთან ერთი ადგილი თავისუფალია</div></div><svg width="330" height="330" style="position:absolute;right:50px;bottom:56px">${motifSvg("glass", 0, 0, 330, P.lila, P.tea)}</svg>`);
+await pg.evaluate(() => document.fonts.ready); await pg.screenshot({ path: path.join(root, "public/og.png") }); await b.close(); console.log("მზადაა");

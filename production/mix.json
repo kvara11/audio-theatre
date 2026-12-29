@@ -1,0 +1,10 @@
+{
+  "about": "მიქსის პარამეტრები. დეციბელები ფარდობითია; საბოლოო სიმძლავრეს ბოლო ეტაპი ასწორებს.",
+  "target": { "lufs": -16, "truePeak": -1 },
+  "voice": { "rmsDb": -22, "asideDb": -5, "filter": "highpass=f=75,equalizer=f=250:t=q:w=1:g=-1.5,equalizer=f=3200:t=q:w=1.2:g=1.2,acompressor=threshold=-24dB:ratio=2.2:attack=12:release=160:makeup=1,lowpass=f=15500" },
+  "gaps": { "lineMs": 330, "spreadMs": 170, "partMs": 160, "sceneMs": 1500 },
+  "distance": { "refM": 1.2, "power": 0.75, "maxBoostDb": 5, "wetBase": 0.17, "wetPower": 0.55 },
+  "ambienceDb": -5, "sfxDb": -3, "musicDb": -9,
+  "introSec": 9, "outroSec": 19,
+  "hls": { "segmentSec": 6, "low": 48, "mid": 96, "high": 160, "download": 128 }
+}
